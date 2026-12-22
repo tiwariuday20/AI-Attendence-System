@@ -32,6 +32,8 @@ def style_base_layout():
 
   st.markdown("""
       <style>
+      @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Outfit:wght@100..900&display=swap');
        /* Hide Top Tool bar of streamlit */
        
              #MainMenu, footer, header {
@@ -41,7 +43,7 @@ def style_base_layout():
              .block-container{
                padding-top:1.5rem !important
              }
-          
+      
       </style>
 
 
