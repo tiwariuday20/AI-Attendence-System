@@ -32,15 +32,15 @@ def style_base_layout():
 
   st.markdown("""
       <style>
-      /* Hide Top Tool bar of streamlit */
-
-      #MainMenu, footer, header {
-        visibility: hidden;
-      }
-
-      .block-container{
-        padding-top:1.5rem !important
-      }
+       /* Hide Top Tool bar of streamlit */
+       
+             #MainMenu, footer, header {
+               visibility: hidden;
+             }
+       
+             .block-container{
+               padding-top:1.5rem !important
+             }
           
       </style>
 
