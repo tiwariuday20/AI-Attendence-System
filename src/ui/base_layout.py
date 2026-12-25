@@ -12,14 +12,14 @@ def style_background_home():
              .stApp div[data-testid="stColumn"] {
                 background-color: #E0E3FF !important;
                 padding: 2.5rem !important;
-                border-radius: 5rem !important;
+                border-radius: 5rem !important;}
       </style>
 
 
                """
               ,unsafe_allow_html=True)
 
-  def style_background_dashboard():
+def style_background_dashboard():
 
     st.markdown("""
       <style>
@@ -94,9 +94,9 @@ def style_base_layout():
                                border: none !important;
                                transition: transform 0.25s ease-in-out !important;
                               }
-            button:hover{
-            transform: scale(1.05))
-            }
+                  button:hover{
+                     transform: scale(1.05)
+                        }
       </style>
 
 

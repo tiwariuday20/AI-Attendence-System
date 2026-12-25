@@ -14,3 +14,20 @@ def footer_home():
             <p style="font-weight:bold;color: white";>Created by uday</p>
         </div>
     """, unsafe_allow_html=True)
+
+import streamlit as st
+
+def footer_dashboard():
+
+    st.markdown("""
+        <div style="
+            margin-top:2rem;
+            display:flex;
+            gap:6px;
+            justify-content:center;
+            align-items:center;
+        ">
+            <p style="font-weight:bold;color: black";>Created by uday</p>
+        </div>
+    """, unsafe_allow_html=True)
+
