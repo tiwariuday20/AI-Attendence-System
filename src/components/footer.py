@@ -15,6 +15,7 @@ def footer_home():
         </div>
     """, unsafe_allow_html=True)
 
+
 def footer_dashboard():
 
     st.markdown("""
