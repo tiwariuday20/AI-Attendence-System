@@ -1,115 +1,109 @@
-import time
+﻿import time
 
-import streamlit as st 
+import streamlit as st
 
-
-from src.ui.base_layout import style_background_dashboard ,style_base_layout
+from src.ui.base_layout import style_background_dashboard, style_base_layout
 from src.components.header import header_dashboard
 from src.components.footer import footer_dashboard
-
 from src.database.db import check_teacher_exists, create_teacher, teacher_login
+
+
 def teacher_screen():
-        style_background_dashboard()
-        style_base_layout()
+    style_background_dashboard()
+    style_base_layout()
 
-        teacher_login_type = st.session_state.get('teacher_login_type', 'login')
-        if teacher_login_type == 'login':
-                teacher_screen_login()
-        elif teacher_login_type == 'register':
-                teacher_screen_register()
+    if "teacher_data" in st.session_state:
+        teacher_dashboard()
+    elif "teacher_login_type" not in st.session_state or st.session_state.teacher_login_type == "login":
+        teacher_screen()
+    elif st.session_state.teacher_login_type == "register":
+        teacher_screen_register()
 
+def teacher_dashboard():
+    teacher_data = st.session_state.teacher_data
 
-def teacher_screen_login():
-        c1, c2 = st.columns(2, vertical_alignment='center', gap='xlarge')
-        with c1:
-         header_dashboard()
-        with c2:
-         if st.button("Go back to Home" , type='secondary', key='loginbackbtn', shortcut="control+backspace" ):
-                        st.session_state['login_type'] = None
-                        st.rerun()
+    st.header(f"""Welcome, {teacher_data['name']}""")
+
     
-  
-  
-        st.header( 'Login using password')
-        st.space()
-        st.space()
-        teacher_username = st.text_input("Enter username", placeholder='ananyaroy' )
+def teacher_screen_login():
+    c1, c2 = st.columns(2, vertical_alignment='center', gap='xlarge')
+    with c1:
+        header_dashboard()
+    with c2:
+        if st.button("Go back to Home", type='secondary', key='loginbackbtn', shortcut="control+backspace"):
+            st.session_state['login_type'] = None
+            st.rerun()
 
-        teacher_pass = st.text_input("Enter password", type='password' , placeholder='Enter password')
+    st.header('Login using password')
+    st.space()
+    st.space()
+    teacher_username = st.text_input("Enter username", placeholder='ananyaroy')
+    teacher_pass = st.text_input("Enter password", type='password', placeholder='Enter password')
+    st.divider()
 
-        st.divider()
+    btnc1, btnc2 = st.columns(2)
+    with btnc1:
+        if st.button('Login', icon=':material/passkey:', shortcut='control+enter', width='stretch'):
+            if teacher_login(teacher_username, teacher_pass):
+                st.toast("Welcome back!", icon="ðŸ‘‹")
+                time.sleep(1)
+                st.rerun()
+            else:
+                st.error("Invalid username and password combo")
+    with btnc2:
+        if st.button('Register Instead', type='primary', icon=':material/passkey:', shortcut='control+enter', width='stretch'):
+            st.session_state.teacher_login_type = "register"
 
-        btnc1 , btnc2 = st.columns(2)
+    footer_dashboard()
 
-        with btnc1:
-            if st.button('Login' , icon=':material/passkey:' , shortcut='control+enter' , width='stretch'):
-                  if teacher_login(teacher_username, teacher_pass):
-                        st.toast("Welcome back!", icon="👋")
-                        time.sleep(1)
-                        st.rerun()
-                  else:
-                     st.error("Invalid username and password combo")
-        with btnc2:
-                    if st.button('Register Instead' , type='primary',icon=':material/passkey:' , shortcut='control+enter' , width='stretch'):
-                          st.session_state.teacher_login_type = "register"
-            
-        footer_dashboard()
 
 def register_teacher(teacher_username, teacher_name, teacher_pass, teacher_pass_confirm):
-      if not teacher_username or not teacher_name or not teacher_pass:
-            return False, "All Fields are required!"
-      if check_teacher_exists(teacher_username):
+    if not teacher_username or not teacher_name or not teacher_pass:
+        return False, "All Fields are required!"
+    if check_teacher_exists(teacher_username):
         return False, "Username already taken"
-
-      if teacher_pass != teacher_pass_confirm:
+    if teacher_pass != teacher_pass_confirm:
         return False, "Password doesn't match"
 
-      try:
-            create_teacher(teacher_username, teacher_pass, teacher_name)
-            return True, "Successfully Created! Login Now"
-
-      except Exception as e:
-            return False, "Unexpected Error!"
-def teacher_screen_register(): 
-            c1, c2 = st.columns(2, vertical_alignment='center', gap='xlarge')
-            with c1:
-             header_dashboard()
-            with c2:
-             if st.button("Go back to Home" , type='secondary', key='loginbackbtn', shortcut="control+backspace" ):
-                  st.session_state['login_type'] = None
-                  st.rerun()
+    try:
+        create_teacher(teacher_username, teacher_pass, teacher_name)
+        return True, "Successfully Created! Login Now"
+    except Exception:
+        return False, "Unexpected Error!"
 
 
+def teacher_screen_register():
+    c1, c2 = st.columns(2, vertical_alignment='center', gap='xlarge')
+    with c1:
+        header_dashboard()
+    with c2:
+        if st.button("Go back to Home", type='secondary', key='loginbackbtn', shortcut="control+backspace"):
+            st.session_state['login_type'] = None
+            st.rerun()
 
-            st.header('Register your tecaher profile' , text_alignment='center')
+    st.header('Register your tecaher profile', text_alignment='center')
+    st.space()
+    st.space()
+    teacher_username = st.text_input("Enter username", placeholder='ananyaroy')
+    teacher_name = st.text_input("Enter name", placeholder='Ananya Roy')
+    teacher_pass = st.text_input("Enter password", type='password', placeholder='Enter password')
+    teacher_pass_confirm = st.text_input("Confirm your password", type='password', placeholder='Enter password')
+    st.divider()
 
-            st.space()
-            st.space()
-            teacher_username = st.text_input("Enter username", placeholder='ananyaroy' )
+    btnc1, btnc2 = st.columns(2)
+    with btnc1:
+        if st.button('Register now', icon=':material/passkey:', shortcut='control+enter', width='stretch'):
+            success, message = register_teacher(teacher_username, teacher_name, teacher_pass, teacher_pass_confirm)
+            if success:
+                st.success(message)
+                time.sleep(2)
+                st.session_state.teacher_login_type = "login"
+                st.rerun()
+            else:
+                st.error(message)
 
-            teacher_name = st.text_input("Enter name", placeholder='Ananya Roy' )
+    with btnc2:
+        if st.button('Login Instead', type='primary', icon=':material/passkey:', shortcut='control+enter', width='stretch'):
+            st.session_state.teacher_login_type = 'login'
 
-            teacher_pass = st.text_input("Enter password", type='password' , placeholder='Enter password')
-
-            teacher_pass_confirm = st.text_input("Confirm your password", type='password' , placeholder='Enter password')
-
-            st.divider()
-
-            btnc1 , btnc2 = st.columns(2)
-
-            with btnc1:
-             if st.button('Register now' , icon=':material/passkey:' , shortcut='control+enter' , width='stretch'):
-                   success, message = register_teacher(teacher_username, teacher_name, teacher_pass, teacher_pass_confirm)
-                   if success:
-                        st.success(message)
-                        time.sleep(2)
-                        st.session_state.teacher_login_type = "login"
-                        st.rerun()
-                   else:
-                        st.error(message)
-
-            with btnc2:
-                  if st.button('Login Instead' , type='primary',icon=':material/passkey:' , shortcut='control+enter' , width='stretch'):
-                        st.session_state.teacher_login_type = 'login'
-
-            footer_dashboard()
+    footer_dashboard()
